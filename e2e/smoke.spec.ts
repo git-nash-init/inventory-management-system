@@ -38,9 +38,11 @@ test("every page renders without errors", async ({ page }) => {
 
 test("security headers and CSP are set", async ({ request }) => {
   const h = (await request.get("/dashboard")).headers();
-  expect(h["x-frame-options"]).toBe("DENY");
+  expect(h["x-frame-options"]).toBeUndefined();
   expect(h["x-content-type-options"]).toBe("nosniff");
-  expect(h["content-security-policy"]).toContain("frame-ancestors 'none'");
+  expect(h["content-security-policy"]).toContain(
+    "frame-ancestors 'self' https://avinashthakur.com https://www.avinashthakur.com",
+  );
   expect(h["content-security-policy"]).toContain("'nonce-");
   expect(h["x-powered-by"]).toBeUndefined();
 });
