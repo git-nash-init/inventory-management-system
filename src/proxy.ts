@@ -28,7 +28,8 @@ function buildCsp(nonce: string) {
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",
-    "frame-ancestors 'none'",
+    // The owner's portfolio embeds the live app in its project timeline; every other site is refused.
+    "frame-ancestors 'self' https://avinashthakur.com https://www.avinashthakur.com",
     ...(dev ? [] : ["upgrade-insecure-requests"]),
   ].join("; ");
 }
