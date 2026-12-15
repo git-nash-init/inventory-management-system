@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
 import { AppProviders } from "@/providers/app-providers";
 import "./globals.css";
+import { TimeMachineScroll } from "../components/TimeMachineScroll";
 
 // The CSP in src/proxy.ts uses a per-request nonce, which needs dynamic rendering.
 export const dynamic = "force-dynamic";
@@ -33,6 +34,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="hi-Latn" className={`${plexSans.variable} ${plexMono.variable}`} suppressHydrationWarning>
       <body className="min-h-screen">
+        <TimeMachineScroll />
         <AppProviders>{children}</AppProviders>
       </body>
     </html>
